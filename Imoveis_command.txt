@@ -1,0 +1,195 @@
+Enter password: **********
+Welcome to the MySQL monitor.  Commands end with ; or \g.
+Your MySQL connection id is 29
+Server version: 8.0.42 MySQL Community Server - GPL
+
+Copyright (c) 2000, 2025, Oracle and/or its affiliates.
+
+Oracle is a registered trademark of Oracle Corporation and/or its
+affiliates. Other names may be trademarks of their respective
+owners.
+
+Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+mysql> use imobiliaria
+Database changed
+mysql> show tables
+    -> ;
++------------------------------+
+| Tables_in_imobiliaria        |
++------------------------------+
+| clientes                     |
+| contratos                    |
+| funcionarios                 |
+| funcionarios_has_manutencoes |
+| imoveis                      |
+| manutencoes                  |
++------------------------------+
+6 rows in set (0.01 sec)
+
+mysql> insert into Clientes values ('123456789-00', 'Joao Silva', 'Rua das Flores,777', '05/11/1991','86995443213','joao@gmail.com','10/01/2024');
+Query OK, 1 row affected (0.02 sec)
+
+mysql> insert into Clientes values ('123456789-88', 'Ivan Lordo', 'Rua das Rosas,177', '05/11/1981','86995443299','ivan@gmail.com','11/01/2024');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into Clientes values ('333456789-43', 'Ciri Yengeberg', 'Rua das Yen,565', '05/11/1991','86775443213','ciri@gmail.com','19/11/2025');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into Funcionarios values (1,'Erisvaldo Carvalho', 'Pedreiro','86995443244','eris@gmail.com','01/03/2023');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into Funcionarios values (2,'Jordana Ferreira', 'Corretora','86995773244','jordana@gmail.com','01/03/2025');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into Funcionarios values (3,'Jean Barbosa', 'Eletricista','86995443200','jean@gmail.com','01/08/2023');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into Imoveis values (1, 101, 'Rua das Palmeiras,50', 'Apartamento', '1200.00', 'Disponivel');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into Imoveis values (2, 343, 'Rua dos Pinhos,50', 'Casa', '800.00', 'Alugado');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into Imoveis values (3, 1011, 'Rua das Pedras,660', 'Ponto Comercial', '1299.00', 'Disponivel');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into Imoveis values (4, 881, 'Rua das Piranhas,999', 'Apartamento', '600.00', 'Alugado');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into Contratos (1,'01/03/2024','01/03/2025','Pago','123456789-00',2,2);
+ERROR 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '1,'01/03/2024','01/03/2025','Pago','123456789-00',2,2)' at line 1
+mysql> insert into Contratos values (1,'01/03/2024','01/03/2025','Pago','123456789-00',2,2);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into Contratos values (2,'5/08/2025','01/03/2026','Pendente','333456789-43',1,2);
+Query OK, 1 row affected (0.03 sec)
+
+mysql>  insert into Contratos values (2,'5/06/2025','01/03/2026','Pendente','123456789-88',3,2);
+ERROR 1062 (23000): Duplicate entry '2' for key 'contratos.PRIMARY'
+mysql> insert into Contratos values (3,'5/06/2025','01/03/2026','Pendente','123456789-88',3,2);
+Query OK, 1 row affected (0.03 sec)
+
+mysql> update imoveis set status='Alugado' where idImovel=2;
+Query OK, 0 rows affected (0.01 sec)
+Rows matched: 1  Changed: 0  Warnings: 0
+
+mysql> insert into Manutencoes values (1,'troca de torneira',150.00,'Concluida',1);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into Manutencoes values (2, 'Pintura externa', 1200.00, 'Em andamento',2);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into Manutencoes values (3, 'janela quebrada', 600.00, 'Pendente',3);
+Query OK, 1 row affected (0.03 sec)
+
+mysql> insert into Funcionarios_has_manutencoes values (1,1);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into Funcionarios_has_manutencoes values (1,2);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into Funcionarios_has_manutencoes values (1,3);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into Funcionarios_has_manutencoes values (3,1);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into Manutencoes values(4, 'Troca de fiação', 300.00, 'Em andamento',1);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> insert into Contratos values (4,'5/08/2025','01/06/2026','Pago','333456789-43',4,2);
+Query OK, 1 row affected (0.01 sec)
+
+mysql> update imoveis set status='Alugado' where idImovel=4;
+Query OK, 0 rows affected (0.00 sec)
+Rows matched: 1  Changed: 0  Warnings: 0
+
+mysql> insert into Imoveis values (5, 771, 'Rua das Lambisgoias,50', 'Apartamento', '700.00', 'Disponivel');
+Query OK, 1 row affected (0.01 sec)
+
+mysql> select *from clientes;
++--------------+----------------+--------------------+------------+-------------+----------------+---------------+
+| cpf          | nome           | endereco           | data_nasc  | telefone    | email          | data_cadastro |
++--------------+----------------+--------------------+------------+-------------+----------------+---------------+
+| 123456789-00 | Joao Silva     | Rua das Flores,777 | 05/11/1991 | 86995443213 | joao@gmail.com | 10/01/2024    |
+| 123456789-88 | Ivan Lordo     | Rua das Rosas,177  | 05/11/1981 | 86995443299 | ivan@gmail.com | 11/01/2024    |
+| 333456789-43 | Ciri Yengeberg | Rua das Yen,565    | 05/11/1991 | 86775443213 | ciri@gmail.com | 19/11/2025    |
++--------------+----------------+--------------------+------------+-------------+----------------+---------------+
+3 rows in set (0.01 sec)
+
+mysql> select * from Imoveis;
++----------+--------+------------------------+-----------------+---------------+------------+
+| idImovel | numero | endereco               | tipo            | valor_aluguel | status     |
++----------+--------+------------------------+-----------------+---------------+------------+
+|        1 |    101 | Rua das Palmeiras,50   | Apartamento     | 1200.00       | Disponivel |
+|        2 |    343 | Rua dos Pinhos,50      | Casa            | 800.00        | Alugado    |
+|        3 |   1011 | Rua das Pedras,660     | Ponto Comercial | 1299.00       | Disponivel |
+|        4 |    881 | Rua das Piranhas,999   | Apartamento     | 600.00        | Alugado    |
+|        5 |    771 | Rua das Lambisgoias,50 | Apartamento     | 700.00        | Disponivel |
++----------+--------+------------------------+-----------------+---------------+------------+
+5 rows in set (0.00 sec)
+
+mysql> select *from contratos;
++--------------+-------------+------------+------------+--------------+------------------+----------------------------+
+| num_contrato | data_inicio | data_fim   | status_pag | Clientes_cpf | Imoveis_idImovel | Funcionarios_idFuncionario |
++--------------+-------------+------------+------------+--------------+------------------+----------------------------+
+|            1 | 01/03/2024  | 01/03/2025 | Pago       | 123456789-00 |                2 |                          2 |
+|            2 | 5/08/2025   | 01/03/2026 | Pendente   | 333456789-43 |                1 |                          2 |
+|            3 | 5/06/2025   | 01/03/2026 | Pendente   | 123456789-88 |                3 |                          2 |
+|            4 | 5/08/2025   | 01/06/2026 | Pago       | 333456789-43 |                4 |                          2 |
++--------------+-------------+------------+------------+--------------+------------------+----------------------------+
+4 rows in set (0.00 sec)
+
+mysql> select * from funcionarios;
++---------------+--------------------+-------------+-------------+-------------------+------------------+
+| idFuncionario | nome_func          | cargo       | tel_func    | email             | data_contratacao |
++---------------+--------------------+-------------+-------------+-------------------+------------------+
+|             1 | Erisvaldo Carvalho | Pedreiro    | 86995443244 | eris@gmail.com    | 01/03/2023       |
+|             2 | Jordana Ferreira   | Corretora   | 86995773244 | jordana@gmail.com | 01/03/2025       |
+|             3 | Jean Barbosa       | Eletricista | 86995443200 | jean@gmail.com    | 01/08/2023       |
++---------------+--------------------+-------------+-------------+-------------------+------------------+
+3 rows in set (0.00 sec)
+
+mysql> select *from manutencoes;
++--------------+-------------------+-------+--------------+------------------+
+| idmanutencao | descricao         | custo | status_manut | Imoveis_idImovel |
++--------------+-------------------+-------+--------------+------------------+
+|            1 | troca de torneira |   150 | Concluida    |                1 |
+|            2 | Pintura externa   |  1200 | Em andamento |                2 |
+|            3 | janela quebrada   |   600 | Pendente     |                3 |
+|            4 | Troca de fiação   |   300 | Em andamento |                1 |
++--------------+-------------------+-------+--------------+------------------+
+4 rows in set (0.00 sec)
+
+mysql> select * from imoveis where status = 'Disponivel';
++----------+--------+------------------------+-----------------+---------------+------------+
+| idImovel | numero | endereco               | tipo            | valor_aluguel | status     |
++----------+--------+------------------------+-----------------+---------------+------------+
+|        1 |    101 | Rua das Palmeiras,50   | Apartamento     | 1200.00       | Disponivel |
+|        3 |   1011 | Rua das Pedras,660     | Ponto Comercial | 1299.00       | Disponivel |
+|        5 |    771 | Rua das Lambisgoias,50 | Apartamento     | 700.00        | Disponivel |
++----------+--------+------------------------+-----------------+---------------+------------+
+3 rows in set (0.00 sec)
+
+mysql> select ( select nome from clientes where clientes.cpf=contratos.clientes_cpf) as nome_cliente, (select endereco from imoveis where  imoveis.idImovel= contratos.Imoveis_idImovel) as endereco_imovel, (select numero from Imoveis where Imoveis.idImovel=Contratos.Imoveis_idImovel) as numero_imovel from Contratos;
++----------------+----------------------+---------------+
+| nome_cliente   | endereco_imovel      | numero_imovel |
++----------------+----------------------+---------------+
+| Joao Silva     | Rua dos Pinhos,50    |           343 |
+| Ciri Yengeberg | Rua das Palmeiras,50 |           101 |
+| Ivan Lordo     | Rua das Pedras,660   |          1011 |
+| Ciri Yengeberg | Rua das Piranhas,999 |           881 |
++----------------+----------------------+---------------+
+4 rows in set (0.01 sec)
+
+mysql> select funcionarios.idfuncionario,funcionarios.nome_func,manutencoes.descricao from funcionarios,manutencoes,funcionarios_has_manutencoes where funcionarios.idfuncionario=funcionarios_has_manutencoes.funcionarios_idfuncionario and manutencoes.idmanutencao=funcionarios_has_manutencoes.manutencoes_idmanutencao;
++---------------+--------------------+-------------------+
+| idfuncionario | nome_func          | descricao         |
++---------------+--------------------+-------------------+
+|             1 | Erisvaldo Carvalho | troca de torneira |
+|             1 | Erisvaldo Carvalho | Pintura externa   |
+|             1 | Erisvaldo Carvalho | janela quebrada   |
+|             3 | Jean Barbosa       | troca de torneira |
++---------------+--------------------+-------------------+
+4 rows in set (0.00 sec)
